@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracker | SpendSmart</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md app-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="images/logo.svg" alt="" width="34" height="34"> <span class="brand-text">SpendSmart</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-md-last">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme">&#127769;</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-md-auto me-md-3 gap-md-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="tracker.html">Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+    <div class="page-head mb-4">
+      <h1>Expense Tracker</h1>
+      <p>Add expenses, track your budget and see where your money goes. Sample data only.</p>
+    </div>
+
+    <!-- Summary tiles -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body stat"><div class="stat-icon">&#128181;</div><div><div class="stat-label">Budget</div><div class="stat-value" id="budgetValue">Rs 0</div></div></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body stat"><div class="stat-icon">&#128184;</div><div><div class="stat-label">Total spent</div><div class="stat-value" id="totalValue">Rs 0</div></div></div></div></div>
+      <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body">
+          <div class="d-flex justify-content-between align-items-baseline">
+            <span class="stat-label">Remaining</span>
+            <span class="stat-value" id="remainingValue">Rs 0</span>
+          </div>
+          <div class="progress my-2" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="budgetBar" style="width:0%">0%</div>
+          </div>
+          <div class="small" id="budgetMessage"></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left column: forms -->
+      <div class="col-lg-4">
+        <div class="card mb-4"><div class="card-body">
+          <h2 class="h5 card-title mb-3">&#127919; Monthly budget</h2>
+          <form id="budgetForm" novalidate>
+            <label for="budgetInput" class="form-label">Budget (Rs)</label>
+            <div class="input-group has-validation">
+              <input type="number" class="form-control" id="budgetInput" step="any" placeholder="e.g. 10000">
+              <button class="btn btn-brand" type="submit">Set</button>
+              <div class="invalid-feedback" id="budgetError"></div>
+            </div>
+          </form>
+        </div></div>
+
+        <div class="card" id="formCard"><div class="card-body">
+          <h2 class="h5 card-title mb-3" id="formTitle">&#10133; Add expense</h2>
+          <form id="expenseForm" novalidate>
+            <div class="mb-3">
+              <label for="nameInput" class="form-label">Description</label>
+              <input type="text" class="form-control" id="nameInput" maxlength="40" placeholder="e.g. Lunch" autocomplete="off">
+              <div class="invalid-feedback" id="nameError"></div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label for="amountInput" class="form-label">Amount (Rs)</label>
+                <input type="number" class="form-control" id="amountInput" step="any" placeholder="250">
+                <div class="invalid-feedback" id="amountError"></div>
+              </div>
+              <div class="col-6">
+                <label for="dateInput" class="form-label">Date</label>
+                <input type="date" class="form-control" id="dateInput">
+                <div class="invalid-feedback" id="dateError"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="categoryInput" class="form-label">Category</label>
+              <select class="form-select" id="categoryInput">
+                <option value="">Choose...</option>
+                <option>Food</option><option>Transport</option><option>Books</option><option>Entertainment</option><option>Health</option><option>Other</option>
+              </select>
+              <div class="invalid-feedback" id="categoryError"></div>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-brand py-2" id="submitBtn">Add expense</button>
+              <button type="button" class="btn btn-soft d-none" id="cancelEditBtn">Cancel editing</button>
+            </div>
+          </form>
+        </div></div>
+      </div>
+
+      <!-- Right column: list and chart -->
+      <div class="col-lg-8">
+        <div class="card mb-4"><div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 card-title mb-0">Expenses <span class="badge rounded-pill text-bg-secondary" id="countBadge">0</span></h2>
+            <div class="d-flex gap-2">
+              <button class="btn btn-soft btn-sm" id="exportBtn" type="button">&#128229; Export CSV</button>
+              <button class="btn btn-soft btn-sm" id="resetBtn" type="button">Reset sample</button>
+            </div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-md-5"><input type="search" class="form-control" id="searchInput" placeholder="&#128269; Search description" aria-label="Search expenses" autocomplete="off"></div>
+            <div class="col-6 col-md-3">
+              <select class="form-select" id="filterSelect" aria-label="Filter by category">
+                <option value="All">All categories</option>
+                <option>Food</option><option>Transport</option><option>Books</option><option>Entertainment</option><option>Health</option><option>Other</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-4">
+              <select class="form-select" id="sortSelect" aria-label="Sort expenses">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="high">Amount: high to low</option>
+                <option value="low">Amount: low to high</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead><tr><th>Description</th><th class="d-none d-sm-table-cell">Category</th><th class="text-end">Amount</th><th class="text-end"><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody id="expenseBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state d-none" id="emptyMessage"></div>
+          <div class="text-end fw-bold pt-2">Shown total: <span id="shownTotal">Rs 0</span></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <h2 class="h5 card-title mb-3">&#128202; Spending breakdown</h2>
+          <div class="d-flex flex-column flex-sm-row align-items-center gap-4" id="chartWrap">
+            <div class="donut" id="donut" role="img" aria-label="Donut chart of spending by category">
+              <div class="donut-center"><span class="v" id="donutTotal">Rs 0</span><span class="l">Total</span></div>
+            </div>
+            <div class="flex-grow-1 w-100" id="legend"></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast (shows messages and the Undo button) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast align-items-center" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="5000">
+      <div class="d-flex align-items-center">
+        <div class="toast-body flex-grow-1" id="toastText"></div>
+        <button type="button" class="btn btn-brand btn-sm me-2 d-none" id="undoBtn">Undo</button>
+        <button type="button" class="btn-close me-2" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small">
+      <span>SpendSmart &middot; ICT Lab Semester Project 2026</span>
+      <span>Sample data only. Everything stays in your browser.</span>
+    </div>
+  </footer>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | SpendSmart</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md app-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="images/logo.svg" alt="" width="34" height="34"> <span class="brand-text">SpendSmart</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-md-last">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme">&#127769;</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-md-auto me-md-3 gap-md-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="tracker.html">Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+    <div class="page-head mb-4">
+      <h1>About Us</h1>
+      <p>The team and the idea behind SpendSmart.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-lg-7">
+        <div class="card h-100"><div class="card-body">
+          <h2 class="h5 card-title">The problem</h2>
+          <p class="text-muted">Many students run out of pocket money before the month ends because they do not know where it went. Paper notes get lost and calculators are slow.</p>
+          <h2 class="h5 card-title mt-4">Our solution</h2>
+          <p class="text-muted mb-0">SpendSmart is a small website that lets a student record each expense, set a monthly budget and instantly see the total, the remaining amount and a breakdown by category. It is our ICT Lab semester project and works without any server or database.</p>
+        </div></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card h-100"><div class="card-body">
+          <h2 class="h5 card-title">Built with</h2>
+          <div class="mb-3">
+            <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span><span class="tech-pill">Bootstrap 5.3</span><span class="tech-pill">localStorage</span>
+          </div>
+          <h2 class="h5 card-title mt-4">Main features</h2>
+          <ul class="text-muted mb-0 ps-3">
+            <li>Add, edit and delete expenses (with Undo)</li>
+            <li>Budget, total and remaining with progress bar</li>
+            <li>Search, filter by category and sort</li>
+            <li>Spending breakdown donut chart</li>
+            <li>Export to CSV and dark/light theme</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <h2 class="h4 fw-bold mb-3">Meet the team</h2>
+    <div class="row g-3">
+      <div class="col-md-6"><div class="card h-100"><div class="card-body">
+        <div class="avatar">AF</div>
+        <h3 class="h5 fw-bold mb-1">Aman Fazil</h3>
+        <p class="text-muted mb-2">Reg. No: 2603656</p>
+        <p class="mb-0">Add, edit and delete expenses, form validation, and search, filter and sort.</p>
+      </div></div></div>
+      <div class="col-md-6"><div class="card h-100"><div class="card-body">
+        <div class="avatar">AM</div>
+        <h3 class="h5 fw-bold mb-1">Abeeha Masood</h3>
+        <p class="text-muted mb-2">Reg. No: 2603560</p>
+        <p class="mb-0">Budget, total and remaining calculation, spending chart, design, theme and testing.</p>
+      </div></div></div>
+    </div>
+
+    <div class="cta-band p-4 text-center mt-5">
+      <h2 class="h4 fw-bold">Try it yourself</h2>
+      <a href="tracker.html" class="btn btn-light-on-hero btn-lg px-4 mt-2">Open the tracker</a>
+    </div>
+  </main>
+
+  <footer class="site-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small">
+      <span>SpendSmart &middot; ICT Lab Semester Project 2026</span>
+      <span>Sample data only. Everything stays in your browser.</span>
+    </div>
+  </footer>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

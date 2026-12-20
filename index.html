@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendSmart | Student Expense Tracker</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md app-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="images/logo.svg" alt="" width="34" height="34"> <span class="brand-text">SpendSmart</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-md-last">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch theme">&#127769;</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-md-auto me-md-3 gap-md-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="tracker.html">Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+
+    <!-- Hero -->
+    <section class="hero mb-5">
+      <div class="row align-items-center g-4 position-relative" style="z-index:1">
+        <div class="col-lg-7">
+          <span class="hero-badge mb-3">&#10024; Free student budgeting tool</span>
+          <h1 class="display-4 mt-3">Know where your pocket money goes.</h1>
+          <p class="lead mb-4">Record expenses, set a monthly budget and see exactly how much is left. Simple, fast and made for students.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="tracker.html" class="btn btn-light-on-hero btn-lg px-4">Open Tracker</a>
+            <a href="about.html" class="btn btn-ghost-hero btn-lg px-4">About the project</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <img src="images/hero.svg" class="img-fluid" alt="Illustration of an expense dashboard" style="max-height:290px">
+        </div>
+      </div>
+    </section>
+
+    <!-- Live summary (read from saved data by js/home.js) -->
+    <section class="mb-5" aria-label="Your summary">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <h2 class="h4 fw-bold mb-0">Your summary</h2>
+        <a href="tracker.html" class="small fw-semibold text-decoration-none">Go to tracker &rarr;</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body stat"><div class="stat-icon">&#128181;</div><div><div class="stat-label">Budget</div><div class="stat-value" id="homeBudget">-</div></div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body stat"><div class="stat-icon">&#128184;</div><div><div class="stat-label">Spent</div><div class="stat-value" id="homeSpent">-</div></div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body stat"><div class="stat-icon">&#129689;</div><div><div class="stat-label">Remaining</div><div class="stat-value" id="homeRemaining">-</div></div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body stat"><div class="stat-icon">&#127942;</div><div><div class="stat-label">Top category</div><div class="stat-value" id="homeTop">-</div></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-5">
+      <h2 class="h4 fw-bold mb-3">What you can do</h2>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="feature-icon">&#9999;&#65039;</div><h3 class="h6 fw-bold">Add, edit and delete</h3><p class="text-muted mb-0">Log every expense with a date and category. Fix mistakes with Edit, or remove an item and bring it back with Undo.</p></div></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="feature-icon">&#127919;</div><h3 class="h6 fw-bold">Budget and remaining</h3><p class="text-muted mb-0">Set a monthly budget and watch the progress bar. You get a warning at 80% and an alert when you go over.</p></div></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="feature-icon">&#128269;</div><h3 class="h6 fw-bold">Search, filter and sort</h3><p class="text-muted mb-0">Find any expense by name, filter by category and sort by date or amount in one click.</p></div></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="feature-icon">&#128202;</div><h3 class="h6 fw-bold">Spending breakdown</h3><p class="text-muted mb-0">A donut chart shows which categories take the biggest share of your money.</p></div></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="feature-icon">&#128229;</div><h3 class="h6 fw-bold">Export to CSV</h3><p class="text-muted mb-0">Download your expenses as a file that opens in Excel or Google Sheets.</p></div></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="feature-icon">&#127769;</div><h3 class="h6 fw-bold">Dark and light theme</h3><p class="text-muted mb-0">Switch themes with the button in the top bar. The site remembers your choice.</p></div></div></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-5">
+      <h2 class="h4 fw-bold mb-3">How it works</h2>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card h-100"><div class="card-body d-flex gap-3"><div class="step-num">1</div><div><h3 class="h6 fw-bold">Set your budget</h3><p class="text-muted mb-0">Enter how much you can spend this month.</p></div></div></div></div>
+        <div class="col-md-4"><div class="card h-100"><div class="card-body d-flex gap-3"><div class="step-num">2</div><div><h3 class="h6 fw-bold">Add your expenses</h3><p class="text-muted mb-0">Write what you bought, the amount and the category.</p></div></div></div></div>
+        <div class="col-md-4"><div class="card h-100"><div class="card-body d-flex gap-3"><div class="step-num">3</div><div><h3 class="h6 fw-bold">Stay on track</h3><p class="text-muted mb-0">Check the chart and remaining balance anytime.</p></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta-band p-4 p-md-5 text-center">
+      <h2 class="fw-bold">Ready to take control of your spending?</h2>
+      <p class="mb-4 opacity-75">It takes less than a minute to get started.</p>
+      <a href="tracker.html" class="btn btn-light-on-hero btn-lg px-4">Start tracking</a>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small">
+      <span>SpendSmart &middot; ICT Lab Semester Project 2026</span>
+      <span>Sample data only. Everything stays in your browser.</span>
+    </div>
+  </footer>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
