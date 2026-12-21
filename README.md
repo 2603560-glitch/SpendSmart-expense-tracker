@@ -19,5 +19,6 @@ HTML, CSS, JavaScript, Bootstrap 5.3, localStorage
 ## Team
 - Aman Fazil (2603656)
 - Abeeha Masood (2603560)
+- Mussab Muzaffar (2603620)
 
 ICT Lab Semester Project, 2026. Uses sample data only.
